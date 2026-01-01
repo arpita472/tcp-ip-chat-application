@@ -5,8 +5,8 @@ from datetime import datetime
 HOST = "0.0.0.0"
 PORT = 5050
 
-clients = {}          # conn -> name
-name_to_conn = {}     # name -> conn
+clients = {}        
+name_to_conn = {}     
 lock = threading.Lock()
 
 def now():
@@ -60,7 +60,7 @@ def handle_client(conn, addr):
                 break
             safe_send(conn, "Name cannot be empty. Enter your name: ")
 
-        # ✅ unique name
+        #  unique name
         with lock:
             base = name
             i = 1
